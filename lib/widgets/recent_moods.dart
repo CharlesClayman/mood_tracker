@@ -1,19 +1,19 @@
-  import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:mood_tracker/model/mood_entry.dart';
 import 'package:mood_tracker/utils/app_colors.dart';
-import 'package:mood_tracker/utils/extension/date_time_extension.dart';     
-import 'package:mood_tracker/widgets/reflection_card.dart';
+import 'package:mood_tracker/utils/extension/date_time_extension.dart';
+import 'package:mood_tracker/widgets/recent_mood_card.dart';
 
-class RecentReflections extends StatefulWidget {
-  const RecentReflections({super.key, required this.moodsEntries});
+class RecentMoods extends StatefulWidget {
+  const RecentMoods({super.key, required this.moodsEntries});
 
   final ValueNotifier<List<MoodEntry>> moodsEntries;
 
   @override
-  State<RecentReflections> createState() => _RecentReflectionsState();
+  State<RecentMoods> createState() => _RecentMoodsState();
 }
 
-class _RecentReflectionsState extends State<RecentReflections> {
+class _RecentMoodsState extends State<RecentMoods> {
   int? _selectedTimestampMs;
 
   void _onCardTap(MoodEntry mood) {
@@ -68,7 +68,7 @@ class _RecentReflectionsState extends State<RecentReflections> {
                 itemBuilder: (context, index) {
                   final mood = recentEntries[index];
                   final timestampMs = mood.timestamp!.millisecondsSinceEpoch;
-                  return ReflectionCard(
+                  return RecentMoodCard(
                     date: mood.timestamp!.reflectionDateLabel,
                     mType: mood.mood,
                     isSelected: _selectedTimestampMs == timestampMs,

@@ -16,6 +16,14 @@ class MoodTrackerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Mood Tracker',
       debugShowCheckedModeBanner: false,
+       scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: {
+          ui.PointerDeviceKind.mouse,
+          ui.PointerDeviceKind.touch,
+          ui.PointerDeviceKind.stylus,
+          ui.PointerDeviceKind.trackpad,
+        },
+      ),
       theme: ThemeData(
         fontFamily: 'Inter',
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.seed),

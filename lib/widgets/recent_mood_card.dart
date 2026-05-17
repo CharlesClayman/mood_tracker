@@ -5,7 +5,7 @@ import 'package:mood_tracker/painter/neutral_painter.dart';
 import 'package:mood_tracker/painter/sad_painter.dart';
 import 'package:mood_tracker/utils/app_colors.dart';
 
-class ReflectionCard extends StatelessWidget {
+class RecentMoodCard extends StatelessWidget {
   static const double _baseWidth = 128;
   static const double _baseHeight = 130;
   static const double _selectedScale = 1.1;
@@ -15,7 +15,7 @@ class ReflectionCard extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const ReflectionCard({
+  const RecentMoodCard({
     super.key,
     required this.date,
     required this.mType,
