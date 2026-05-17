@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:mood_tracker/model/mood_entry.dart';
 import 'package:mood_tracker/widgets/dashboard_content_header.dart';
 import 'package:mood_tracker/widgets/glass_card.dart';
-import 'package:mood_tracker/widgets/mood_selection.dart';        
+import 'package:mood_tracker/widgets/mood_selection.dart';
+import 'package:mood_tracker/widgets/recent_reflection.dart';
 
 class DashboardContent extends StatefulWidget {
   const DashboardContent({super.key});
@@ -57,7 +58,7 @@ class _DashboardContentState extends State<DashboardContent> {
                       const SizedBox(height: 48),
                       MoodSelection(onMoodSelected: _onMoodSelected),
                       const SizedBox(height: 48),
-                     
+                      RecentReflections(moodsEntries: moodsEntries),
                     ],
                   ),
                 ),
