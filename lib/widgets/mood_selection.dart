@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mood_tracker/model/mood_entry.dart';
+import 'package:mood_tracker/painter/angry_painter.dart';
 import 'package:mood_tracker/painter/happy_painter.dart';
+import 'package:mood_tracker/painter/neutral_painter.dart';
+import 'package:mood_tracker/painter/sad_painter.dart';
 import 'package:mood_tracker/utils/app_colors.dart';
 import 'package:mood_tracker/widgets/mood_button.dart'; 
 
@@ -14,6 +17,21 @@ class MoodSelection extends StatelessWidget {
       mood: 'Happy',
       shadowColor: AppColors.happy,
       textColor: AppColors.moodTextColor('Happy'),
+    ),
+    MoodEntry(
+      mood: 'Neutral',
+      shadowColor: AppColors.neutral,
+      textColor: AppColors.moodTextColor('Neutral'),
+    ),
+    MoodEntry(
+      mood: 'Angry',
+      shadowColor: AppColors.angry,
+      textColor: AppColors.moodTextColor('Angry'),
+    ),
+    MoodEntry(
+      mood: 'Sad',
+      shadowColor: AppColors.sad,
+      textColor: AppColors.moodTextColor('Sad'),
     ),
   ];
 
@@ -34,7 +52,12 @@ class MoodSelection extends StatelessWidget {
                   textColor: mood.textColor,
                   child: CustomPaint(
                     size: const Size(80, 80),
-                    painter:HappyPainter(),
+                    painter: switch (mood.mood) {
+                      'Happy' => HappyPainter(),
+                      'Neutral' => NeutralPainter(),
+                      'Angry' => AngryPainter(),
+                      _ => SadPainter(),
+                    },
                   ),
                 ),
               )
@@ -44,3 +67,4 @@ class MoodSelection extends StatelessWidget {
     );
   }
 }
+
